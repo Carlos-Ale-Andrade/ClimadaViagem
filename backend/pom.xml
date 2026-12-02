@@ -35,6 +35,19 @@
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
 
+        <!-- Acesso a banco com SQL simples (JdbcTemplate) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+
+        <!-- Driver do SQLite: o banco inteiro fica em um único arquivo .db -->
+        <dependency>
+            <groupId>org.xerial</groupId>
+            <artifactId>sqlite-jdbc</artifactId>
+            <version>3.51.3.0</version>
+        </dependency>
+
         <!-- Testes automatizados (JUnit 5) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
