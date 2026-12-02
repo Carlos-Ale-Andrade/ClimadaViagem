@@ -1,0 +1,28 @@
+# Sobe o projeto inteiro com:  docker compose up --build
+# Depois acesse http://localhost:8080  (no celular: http://IP-DO-SEU-PC:8080)
+services:
+  backend:
+    build: ./backend
+    environment:
+      CLIMA_DB: /data/clima.db      # arquivo do SQLite dentro do volume
+    volumes:
+      - dados:/data                  # guarda o banco fora do container
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/api/status"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "${PORTA:-8080}:80"          # troque a porta com: PORTA=9000 docker compose up
+    depends_on:
+      backend:
+        condition: service_healthy   # só inicia o Nginx quando a API estiver respondendo
+    restart: unless-stopped
+
+volumes:
+  dados:
