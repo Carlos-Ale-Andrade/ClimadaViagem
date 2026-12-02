@@ -1,0 +1,60 @@
+.container-buscar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.titulo-buscar { font-size: 1.9rem; font-weight: 700; line-height: 1.15; }
+
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo label { font-weight: 600; font-size: 0.9rem; }
+
+.campo input,
+.campo select {
+  width: 100%;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  font-size: 1rem;
+  background: #fff;
+  color: var(--cor-texto);
+}
+.campo input:focus,
+.campo select:focus { outline: 2px solid var(--cor-primaria); border-color: transparent; }
+
+.linha-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Lista de sugestões de cidades */
+.sugestoes { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.sugestao {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+.sugestao:hover { border-color: var(--cor-primaria); background: #f4f9ff; }
+.sugestao small { display: block; color: var(--cor-texto-suave); }
+
+/* Cidade escolhida */
+.cidade-escolhida {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #e6f0ff;
+  border: 1px solid var(--cor-primaria);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.cidade-escolhida button {
+  background: none;
+  border: none;
+  color: var(--cor-primaria);
+  font-weight: 600;
+  cursor: pointer;
+}

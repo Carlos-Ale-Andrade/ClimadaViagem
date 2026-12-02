@@ -1,0 +1,9 @@
+{
+  "name": "Clima de Viagem",
+  "short_name": "Clima",
+  "start_url": "index.html",
+  "display": "standalone",
+  "icons": [{ "src": "assets/icone.svg", "sizes": "any", "type": "image/svg+xml" }],
+  "background_color": "#eef4fc",
+  "theme_color": "#1d6fd8"
+}

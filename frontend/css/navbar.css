@@ -1,0 +1,42 @@
+/* Barra de navegação fixa na parte de baixo da tela */
+.navbar-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 440px;
+  height: 64px;
+  background: #fff;
+  border-top: 1px solid var(--cor-borda);
+  z-index: 5;
+}
+
+.navbar {
+  display: flex;
+  height: 100%;
+  list-style: none;
+}
+
+.navbar li { flex: 1; }
+
+.navbar-item {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--cor-texto-suave);
+  font-size: 0.78rem;
+  border-top: 3px solid transparent;
+}
+
+.navbar-item svg { width: 24px; height: 24px; }
+
+/* Item da página atual */
+.navbar-item.ativo {
+  color: var(--cor-primaria);
+  border-top-color: var(--cor-primaria);
+}

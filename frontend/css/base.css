@@ -1,0 +1,97 @@
+/* Estilos gerais. Mobile-first: pensado para tela de celular e centralizado em telas maiores. */
+:root {
+  --cor-primaria: #1d6fd8;
+  --cor-primaria-escura: #1556a8;
+  --cor-fundo: #eef4fc;
+  --cor-cartao: #ffffff;
+  --cor-texto: #1c2733;
+  --cor-texto-suave: #5d6b7a;
+  --cor-borda: #d6e0ee;
+  --cor-aviso-fundo: #fff4d6;
+  --cor-aviso-borda: #f0c24b;
+  --cor-erro: #c0392b;
+  --raio: 14px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.4;
+}
+
+/* Largura máxima de celular, igual ao projeto de referência (440px) */
+body {
+  max-width: 440px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  background: var(--cor-fundo);
+}
+
+/* padding-bottom deixa espaço para a navbar fixa não cobrir o conteúdo */
+#app {
+  padding: 16px 14px 90px;
+}
+
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.05rem; margin-bottom: 8px; }
+
+.cartao {
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 14px;
+}
+
+.botao {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 12px;
+  background: var(--cor-primaria);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.botao:hover { background: var(--cor-primaria-escura); }
+.botao:disabled { background: #a9bad0; cursor: not-allowed; }
+.botao-secundario { background: #fff; color: var(--cor-primaria); border: 1px solid var(--cor-primaria); }
+.botao-secundario:hover { background: #eaf2fd; }
+.botao-perigo { background: #fff; color: var(--cor-erro); border: 1px solid var(--cor-erro); }
+.botao-perigo:hover { background: #fdecea; }
+
+.mensagem-erro {
+  background: #fdecea;
+  border: 1px solid var(--cor-erro);
+  color: var(--cor-erro);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 10px 0;
+}
+
+.suave { color: var(--cor-texto-suave); font-size: 0.9rem; }
+
+.carregando { text-align: center; padding: 40px 0; color: var(--cor-texto-suave); }
+
+/* Aviso de toast (mensagem rápida que some sozinha) */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 80px;
+  transform: translateX(-50%);
+  background: #1c2733;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  z-index: 10;
+}
