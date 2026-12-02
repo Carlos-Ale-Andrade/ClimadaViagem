@@ -2,6 +2,7 @@ package br.com.clima;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
 
 /**
  * Ponto de entrada do back-end.
@@ -10,6 +11,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * que estiverem dentro do pacote br.com.clima.
  */
 @SpringBootApplication
+@ConfigurationPropertiesScan   // ativa a leitura de OpenMeteoProperties
 public class ClimaApplication {
 
     public static void main(String[] args) {
