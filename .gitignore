@@ -1,0 +1,14 @@
+# Java / Maven
+backend/target/
+*.class
+*.jar
+
+# Banco SQLite local (gerado ao rodar o back-end)
+*.db
+data/
+
+# IDEs e sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store
