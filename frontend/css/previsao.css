@@ -1,0 +1,77 @@
+.topo-previsao { display: flex; flex-direction: column; gap: 2px; margin-bottom: 12px; }
+.topo-previsao .voltar { color: var(--cor-primaria); text-decoration: none; font-weight: 600; margin-bottom: 6px; }
+
+.pilha { display: flex; flex-direction: column; gap: 14px; }
+
+/* Aviso amarelo quando há dias sem previsão real */
+.aviso {
+  background: var(--cor-aviso-fundo);
+  border: 1px solid var(--cor-aviso-borda);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+}
+
+/* Cartão grande "Na chegada" */
+.chegada {
+  background: linear-gradient(160deg, #1d6fd8, #4aa3ff);
+  color: #fff;
+  border-radius: var(--raio);
+  padding: 18px;
+  text-align: center;
+}
+.chegada .rotulo { opacity: 0.9; font-size: 0.9rem; }
+.chegada .icone-grande { font-size: 3.4rem; line-height: 1.1; }
+.chegada .temp-grande { font-size: 3rem; font-weight: 700; line-height: 1; }
+.chegada .detalhes { display: flex; justify-content: center; gap: 16px; margin-top: 8px; font-size: 0.95rem; }
+
+.selo {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: #d9f5e1;
+  color: #14683a;
+}
+.selo.historico { background: var(--cor-aviso-fundo); color: #8a5a00; border: 1px solid var(--cor-aviso-borda); }
+.chegada .selo { margin-top: 10px; }
+
+/* Faixa de horas com rolagem lateral */
+.horas { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; }
+.hora {
+  flex: 0 0 66px;
+  scroll-snap-align: start;
+  text-align: center;
+  background: #f4f8fe;
+  border: 1px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 8px 4px;
+  font-size: 0.85rem;
+}
+.hora .h { font-weight: 600; }
+.hora .i { font-size: 1.5rem; }
+.hora .t { font-weight: 700; }
+.hora .c { color: var(--cor-primaria); font-size: 0.78rem; }
+.hora.destaque { background: var(--cor-primaria); color: #fff; border-color: var(--cor-primaria); }
+.hora.destaque .c { color: #dbeaff; }
+
+/* Lista de dias */
+.dia {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+.dia:last-child { border-bottom: none; }
+.dia .data { font-weight: 600; text-transform: capitalize; }
+.dia .cond { font-size: 0.85rem; color: var(--cor-texto-suave); }
+.dia .icone { font-size: 1.8rem; text-align: center; }
+.dia .temps { text-align: right; white-space: nowrap; }
+.dia .max { font-weight: 700; }
+.dia .min { color: var(--cor-texto-suave); }
+.dia .chuva { color: var(--cor-primaria); font-size: 0.8rem; }
+
+.dicas { list-style: none; display: flex; flex-direction: column; gap: 8px; }
