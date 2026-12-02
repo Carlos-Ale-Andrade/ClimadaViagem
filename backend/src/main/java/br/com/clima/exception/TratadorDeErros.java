@@ -33,9 +33,10 @@ public class TratadorDeErros {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, String>> validacao(MethodArgumentNotValidException e) {
         String detalhes = e.getBindingResult().getFieldErrors().stream()
-                .map(f -> f.getField() + ": " + f.getDefaultMessage())
-                .collect(Collectors.joining("; "));
-        return ResponseEntity.badRequest().body(Map.of("erro", "Dados inválidos (" + detalhes + ")"));
+                .map(f -> f.getField())
+                .collect(Collectors.joining(", "));
+        return ResponseEntity.badRequest()
+                .body(Map.of("erro", "Dados inválidos. Confira os campos: " + detalhes + "."));
     }
 
     /** Parâmetro obrigatório ausente, tipo errado (ex.: data mal formatada) ou JSON quebrado. */
