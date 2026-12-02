@@ -66,7 +66,8 @@
   border-bottom: 1px solid var(--cor-borda);
 }
 .dia:last-child { border-bottom: none; }
-.dia .data { font-weight: 600; text-transform: capitalize; }
+.dia .data { font-weight: 600; }
+.dia .data::first-letter { text-transform: uppercase; }
 .dia .cond { font-size: 0.85rem; color: var(--cor-texto-suave); }
 .dia .icone { font-size: 1.8rem; text-align: center; }
 .dia .temps { text-align: right; white-space: nowrap; }

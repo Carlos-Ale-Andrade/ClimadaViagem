@@ -1,0 +1,9 @@
+.lista-viagens { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+
+.viagem-card { display: flex; flex-direction: column; gap: 10px; }
+.viagem-card .nome { font-size: 1.1rem; font-weight: 700; }
+.viagem-card .acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.viagem-card .acoes .botao { padding: 9px; font-size: 0.9rem; }
+.viagem-card.passada { opacity: 0.6; }
+
+.vazio { text-align: center; padding: 40px 10px; color: var(--cor-texto-suave); }
