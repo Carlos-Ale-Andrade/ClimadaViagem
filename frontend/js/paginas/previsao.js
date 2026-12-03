@@ -1,5 +1,6 @@
 import { consultarClima, salvarViagem } from '../servicos/api.js';
 import { escapar, dataCurta, dataBR, horaTexto, graus } from '../util/formatacao.js';
+import { desenharDetalheDia } from './detalheDia.js';
 
 /**
  * Tela de previsão. Recebe tudo pela URL (ver buscar.js):
@@ -40,6 +41,20 @@ async function previsao(app, p) {
         return;
     }
 
+    // Link da própria tela de previsão, com ou sem o parâmetro "dia" (usado na visão detalhada)
+    const linkDia = dia => {
+        const parametros = new URLSearchParams(p);
+        if (dia) parametros.set('dia', dia); else parametros.delete('dia');
+        return `#previsao?${parametros}`;
+    };
+
+    // Com ?dia=AAAA-MM-DD mostramos a visão detalhada, hora a hora, daquele dia
+    const diaDetalhe = p.get('dia');
+    if (diaDetalhe && clima.horasPorDia[diaDetalhe]) {
+        desenharDetalheDia(app, clima, diaDetalhe, viagem.cidade, linkDia);
+        return;
+    }
+
     const local = [viagem.regiao, viagem.pais].filter(Boolean).join(', ');
     const rotuloFonte = fonte => fonte === 'PREVISAO'
         ? '<span class="selo">Previsão</span>'
@@ -68,7 +83,7 @@ async function previsao(app, p) {
         </div>`).join('');
 
     const listaDias = clima.dias.map(d => `
-        <div class="dia">
+        <a class="dia" href="${linkDia(d.data)}">
             <div>
                 <div class="data">${dataCurta(d.data)}</div>
                 <div class="cond">${escapar(d.condicao)}</div>
@@ -79,7 +94,7 @@ async function previsao(app, p) {
                 <span class="max">${graus(d.tempMax)}</span> <span class="min">${graus(d.tempMin)}</span>
                 <div class="chuva">💧 ${d.chanceChuva ?? '--'}%</div>
             </div>
-        </div>`).join('');
+        </a>`).join('');
 
     app.innerHTML = `
         <div class="pilha">
@@ -97,10 +112,12 @@ async function previsao(app, p) {
             <section class="cartao">
                 <h3>Hora a hora no dia da chegada ${rotuloFonte(clima.fonteChegada)}</h3>
                 <div class="horas">${faixaHoras}</div>
+                <a class="link-detalhe" href="${linkDia(clima.chegada)}">Ver detalhes hora a hora →</a>
             </section>` : ''}
 
             <section class="cartao">
                 <h3>Dia a dia da estadia</h3>
+                <p class="suave dica-toque">Toque em um dia para ver a previsão hora a hora.</p>
                 ${listaDias}
             </section>
 

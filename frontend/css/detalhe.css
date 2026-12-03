@@ -1,0 +1,58 @@
+/* Visão detalhada hora a hora de um dia */
+.seletor-dia {
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  background: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  overflow: hidden;
+}
+.seletor-dia a {
+  text-align: center;
+  font-size: 1.8rem;
+  line-height: 48px;
+  color: var(--cor-primaria);
+  text-decoration: none;
+}
+.seletor-dia a:hover { background: #eaf2fd; }
+.seletor-titulo { display: flex; flex-direction: column; align-items: center; }
+.seletor-titulo strong::first-letter { text-transform: uppercase; }
+
+.resumo-dia { display: flex; align-items: center; gap: 12px; }
+.resumo-dia .icone-grande { font-size: 2.6rem; }
+
+.grafico { width: 100%; height: auto; display: block; }
+.grafico .linha-temp { fill: none; stroke: var(--cor-primaria); stroke-width: 2.5; stroke-linejoin: round; }
+.grafico .ponto-temp { fill: #fff; stroke: var(--cor-primaria); stroke-width: 1.5; }
+.grafico .barra-chuva { fill: #8fc0ff; }
+.grafico .marca-chegada { stroke: #e07b00; stroke-width: 1.5; stroke-dasharray: 3 3; }
+.grafico text { font-family: inherit; }
+.grafico .eixo { font-size: 9px; fill: var(--cor-texto-suave); }
+.grafico .valor { font-size: 9px; font-weight: 700; fill: var(--cor-texto); }
+.legenda { margin-top: 4px; font-size: 0.8rem; }
+
+.lista-horas { display: flex; flex-direction: column; }
+.linha-hora {
+  display: grid;
+  grid-template-columns: 44px 34px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 6px;
+  border-bottom: 1px solid var(--cor-borda);
+  scroll-margin-top: 80px;
+}
+.linha-hora:last-child { border-bottom: none; }
+.linha-hora.destaque { background: #e6f0ff; border-radius: 10px; border-bottom-color: transparent; }
+.lh-hora { font-weight: 700; }
+.lh-icone { font-size: 1.6rem; text-align: center; }
+.lh-meio { font-size: 0.92rem; }
+.lh-meio .suave { font-size: 0.78rem; }
+.lh-temp { text-align: right; white-space: nowrap; font-size: 1.1rem; }
+.lh-temp .suave { font-size: 0.75rem; }
+
+/* Dias da lista da tela de previsão agora são clicáveis */
+a.dia { color: inherit; text-decoration: none; }
+a.dia:hover { background: #f4f8fe; }
+.dica-toque { font-size: 0.82rem; margin-bottom: 4px; }
+.link-detalhe { display: block; text-align: center; margin-top: 8px; color: var(--cor-primaria); font-weight: 600; text-decoration: none; }
