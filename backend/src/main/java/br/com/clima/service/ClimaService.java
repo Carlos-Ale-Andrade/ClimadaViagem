@@ -2,8 +2,8 @@ package br.com.clima.service;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -67,7 +67,7 @@ public class ClimaService {
         boolean chegadaTemPrevisao = indiceDiaPrevisao.containsKey(chegada.toString());
         Historico historico = null;
         if (!semPrevisao.isEmpty()) {
-            historico = new Historico(lat, lon, semPrevisao, !chegadaTemPrevisao ? chegada : null);
+            historico = new Historico(lat, lon, semPrevisao);
         }
 
         // 4) Monta a lista de dias
@@ -77,10 +77,14 @@ public class ClimaService {
             listaDias.add(i != null ? diaDaPrevisao(previsao.path("daily"), d, i) : historico.dia(d));
         }
 
-        // 5) Horas do dia da chegada
-        List<HoraClima> horas = chegadaTemPrevisao
-                ? horasDaPrevisao(previsao.path("hourly"), chegada, indiceHoraPrevisao)
-                : historico.horasDaChegada();
+        // 5) Horas de cada dia da estadia (a tela de detalhe mostra qualquer dia) e do dia da chegada
+        Map<LocalDate, List<HoraClima>> horasPorDia = new LinkedHashMap<>();
+        for (LocalDate d : datas) {
+            horasPorDia.put(d, indiceDiaPrevisao.containsKey(d.toString())
+                    ? horasDaPrevisao(previsao.path("hourly"), d, indiceHoraPrevisao)
+                    : historico.horas(d));
+        }
+        List<HoraClima> horas = horasPorDia.get(chegada);
         HoraClima naChegada = horas.stream().filter(h -> h.hora() == horaChegada).findFirst()
                 .orElse(horas.isEmpty() ? null : horas.get(0));
 
@@ -92,7 +96,7 @@ public class ClimaService {
                         + "não uma previsão.";
 
         return new ClimaResponse(chegada, horaChegada, naChegada, fonteChegada,
-                horas, listaDias, aviso, gerarDicas(listaDias));
+                horas, horasPorDia, listaDias, aviso, gerarDicas(listaDias));
     }
 
     // ------------------------------------------------------------------
@@ -122,8 +126,11 @@ public class ClimaService {
             var desc = CodigoTempo.descrever(codigo);
             horas.add(new HoraClima(h,
                     numero(hourly.path("temperature_2m"), i),
+                    numero(hourly.path("apparent_temperature"), i),
                     inteiroOuNulo(hourly.path("precipitation_probability"), i),
                     numero(hourly.path("precipitation"), i),
+                    numero(hourly.path("wind_speed_10m"), i),
+                    inteiroOuNulo(hourly.path("relative_humidity_2m"), i),
                     codigo, desc.texto(), desc.icone()));
         }
         return horas;
@@ -144,10 +151,8 @@ public class ClimaService {
         }
 
         private final List<Ano> anos = new ArrayList<>();
-        private final LocalDate chegadaSemPrevisao;   // preenchido só se a chegada for histórica
 
-        Historico(double lat, double lon, List<LocalDate> datas, LocalDate chegadaSemPrevisao) {
-            this.chegadaSemPrevisao = chegadaSemPrevisao;
+        Historico(double lat, double lon, List<LocalDate> datas) {
             LocalDate inicio = datas.get(0);
             LocalDate fim = datas.get(datas.size() - 1);
             for (int a = 1; a <= ANOS_HISTORICO; a++) {
@@ -190,25 +195,28 @@ public class ClimaService {
                     codigo, desc.texto(), desc.icone(), DiaClima.MEDIA_HISTORICA);
         }
 
-        /** Média hora a hora do dia da chegada (24 itens). */
-        List<HoraClima> horasDaChegada() {
-            if (chegadaSemPrevisao == null) {
-                return Collections.emptyList();
-            }
+        /** Média hora a hora de um dia (24 itens), usando a mesma hora nos anos anteriores. */
+        List<HoraClima> horas(LocalDate dia) {
             List<HoraClima> horas = new ArrayList<>();
             for (int h = 0; h < 24; h++) {
                 List<Double> temps = new ArrayList<>();
+                List<Double> sensacoes = new ArrayList<>();
                 List<Double> chuvas = new ArrayList<>();
+                List<Double> ventos = new ArrayList<>();
+                List<Double> umidades = new ArrayList<>();
                 List<Integer> codigos = new ArrayList<>();
                 for (int a = 1; a <= ANOS_HISTORICO; a++) {
                     Ano ano = anos.get(a - 1);
-                    Integer i = ano.horaria().get(horaTexto(chegadaSemPrevisao.minusYears(a), h));
+                    Integer i = ano.horaria().get(horaTexto(dia.minusYears(a), h));
                     if (i == null) {
                         continue;
                     }
                     JsonNode hr = ano.dados().path("hourly");
                     adicionar(temps, numero(hr.path("temperature_2m"), i));
+                    adicionar(sensacoes, numero(hr.path("apparent_temperature"), i));
                     adicionar(chuvas, numero(hr.path("precipitation"), i));
+                    adicionar(ventos, numero(hr.path("wind_speed_10m"), i));
+                    adicionar(umidades, numero(hr.path("relative_humidity_2m"), i));
                     Integer codigo = inteiroOuNulo(hr.path("weather_code"), i);
                     if (codigo != null) {
                         codigos.add(codigo);
@@ -219,8 +227,11 @@ public class ClimaService {
                 }
                 int codigo = maisFrequente(codigos);
                 var desc = CodigoTempo.descrever(codigo);
-                horas.add(new HoraClima(h, media(temps), percentual(chuvas, MM_HORA_CHUVOSA),
-                        media(chuvas), codigo, desc.texto(), desc.icone()));
+                Double umidade = media(umidades);
+                horas.add(new HoraClima(h, media(temps), media(sensacoes),
+                        percentual(chuvas, MM_HORA_CHUVOSA), media(chuvas), media(ventos),
+                        umidade == null ? null : (int) Math.round(umidade),
+                        codigo, desc.texto(), desc.icone()));
             }
             return horas;
         }

@@ -54,6 +54,11 @@ class ClimaServiceTest {
         assertEquals(24, r.horas().size());
         assertEquals(15, r.naChegada().hora());
         assertEquals(22.0, r.dias().get(0).tempMax());          // valor veio do JSON da previsão
+        assertEquals(3, r.horasPorDia().size());                // 24 horas de cada dia da estadia
+        assertTrue(r.horasPorDia().values().stream().allMatch(h -> h.size() == 24));
+        assertEquals(17.5, r.horasPorDia().get(hoje.plusDays(3)).get(10).temperatura());
+        assertEquals(12.0, r.horasPorDia().get(hoje.plusDays(3)).get(10).vento());
+        assertEquals(60, r.horasPorDia().get(hoje.plusDays(3)).get(10).umidade());
         verify(client, never()).buscarHistorico(anyDouble(), anyDouble(), any(), any());
     }
 
@@ -68,6 +73,9 @@ class ClimaServiceTest {
         assertEquals(40, r.dias().get(0).chanceChuva());        // choveu em 2 dos 5 anos
         assertEquals(24, r.horas().size());
         assertEquals(9, r.naChegada().hora());
+        assertEquals(2, r.horasPorDia().size());                // também há horas do 2º dia (média histórica)
+        assertEquals(24, r.horasPorDia().get(hoje.plusDays(61)).size());
+        assertEquals(25.0, r.horasPorDia().get(hoje.plusDays(61)).get(5).temperatura());
     }
 
     @Test
@@ -108,12 +116,14 @@ class ClimaServiceTest {
                   "weather_code":%s,"temperature_2m_max":%s,"temperature_2m_min":%s,
                   "precipitation_sum":%s,"precipitation_probability_max":%s,"wind_speed_10m_max":%s},
                  "hourly":{"time":[%s],
-                  "temperature_2m":%s,"precipitation_probability":%s,"precipitation":%s,"weather_code":%s}}
+                  "temperature_2m":%s,"apparent_temperature":%s,"precipitation_probability":%s,
+                  "precipitation":%s,"weather_code":%s,"wind_speed_10m":%s,"relative_humidity_2m":%s}}
                 """.formatted(dias,
                 repetir(14, "0"), repetir(14, "22.0"), repetir(14, "12.0"),
                 repetir(14, "0.0"), repetir(14, "10"), repetir(14, "18.0"),
                 horas,
-                repetir(14 * 24, "17.5"), repetir(14 * 24, "5"), repetir(14 * 24, "0.0"), repetir(14 * 24, "1")));
+                repetir(14 * 24, "17.5"), repetir(14 * 24, "16.0"), repetir(14 * 24, "5"),
+                repetir(14 * 24, "0.0"), repetir(14 * 24, "1"), repetir(14 * 24, "12.0"), repetir(14 * 24, "60")));
     }
 
     /**
@@ -137,12 +147,14 @@ class ClimaServiceTest {
         return json.readTree("""
                 {"daily":{"time":[%s],"weather_code":%s,"temperature_2m_max":%s,
                   "temperature_2m_min":%s,"precipitation_sum":%s,"wind_speed_10m_max":%s},
-                 "hourly":{"time":[%s],"temperature_2m":%s,"precipitation":%s,"weather_code":%s}}
+                 "hourly":{"time":[%s],"temperature_2m":%s,"apparent_temperature":%s,"precipitation":%s,
+                  "weather_code":%s,"wind_speed_10m":%s,"relative_humidity_2m":%s}}
                 """.formatted(dias,
                 repetir(total, choveu ? "61" : "0"), repetir(total, "30.0"), repetir(total, "20.0"),
                 repetir(total, chuvaDia), repetir(total, "12.0"),
                 horas,
-                repetir(total * 24, "25.0"), repetir(total * 24, chuvaHora), repetir(total * 24, choveu ? "61" : "0")));
+                repetir(total * 24, "25.0"), repetir(total * 24, "26.0"), repetir(total * 24, chuvaHora),
+                repetir(total * 24, choveu ? "61" : "0"), repetir(total * 24, "10.0"), repetir(total * 24, "70")));
     }
 
     private static String repetir(int vezes, String valor) {
