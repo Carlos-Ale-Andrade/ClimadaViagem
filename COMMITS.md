@@ -142,8 +142,33 @@ o back-end consulta a API Open-Meteo, guarda viagens e cache em SQLite; tudo rod
 
 ---
 
-## 13. (este commit) — Documentação: COMMITS.md
+## 13. `ba81876` — Documentação: explicação do que foi feito em cada commit (COMMITS.md)
 
 **O que foi feito:** este arquivo, explicando cada commit.
 
 **Por quê:** pedido para facilitar a apresentação e a explicação do trabalho do grupo.
+
+---
+
+## 14. `c8f6eef` — Back-end: horas detalhadas de todos os dias da estadia (sensação, vento e umidade)
+
+**O que foi feito:**
+- `OpenMeteoClient`: passou a pedir também sensação térmica, velocidade do vento e umidade, tanto na previsão quanto no histórico.
+- `HoraClima`: ganhou os campos `sensacao`, `vento` e `umidade`.
+- `ClimaResponse`: novo campo `horasPorDia`, com as 24 horas de **cada** dia da estadia (antes só havia as horas do dia da chegada).
+- `ClimaService`: o cálculo da média histórica hora a hora, que valia só para o dia da chegada, foi generalizado para qualquer dia (`Historico.horas(dia)`). Dias com previsão usam as horas reais; os demais usam a média dos últimos 5 anos na mesma hora.
+- Testes atualizados para conferir as horas, o vento e a umidade.
+
+**Por quê:** pedido do Carlos para ver a previsão detalhada por horas dentro do app. Para isso o back-end precisa entregar as horas de todos os dias, e não só da chegada. Continua sem dados mockados, tudo vem da Open-Meteo.
+
+---
+
+## 15. `41fc102` — Front-end: visão detalhada hora a hora de cada dia (gráfico e lista)
+
+**O que foi feito:**
+- `paginas/detalheDia.js` e `css/detalhe.css`: nova visão para um dia, com resumo do dia, **gráfico em SVG** (linha da temperatura e barras da chance de chuva, marcando a hora da chegada) e **lista das 24 horas** com condição, temperatura, sensação térmica, chance e volume de chuva, vento e umidade. A hora da chegada fica destacada e a lista rola até ela.
+- Setas `‹` `›` para passar para o dia anterior ou seguinte da estadia.
+- Em dias de média histórica aparece o aviso de que os valores não são previsão.
+- `paginas/previsao.js`: os dias da lista agora são clicáveis (e há o link "Ver detalhes hora a hora"). O dia escolhido vai na URL (`&dia=AAAA-MM-DD`), então o botão voltar do celular funciona.
+
+**Por quê:** atende ao pedido de ver a previsão detalhada por horas dentro do aplicativo. O gráfico foi desenhado à mão em SVG para não depender de biblioteca externa.

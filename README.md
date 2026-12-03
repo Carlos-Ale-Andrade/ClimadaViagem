@@ -6,6 +6,7 @@ Você busca a cidade, informa a **data e a hora de chegada** e **quantos dias** 
 - o clima **na chegada**;
 - o clima **hora a hora** no dia da chegada;
 - o clima **dia a dia** durante toda a estadia;
+- ao tocar em um dia, a **visão detalhada hora a hora** (gráfico de temperatura e chuva, sensação térmica, vento, umidade e chuva de cada hora), navegando entre os dias da estadia;
 - dicas do que levar (guarda-chuva, casaco, protetor solar...);
 - uma lista de **viagens salvas**.
 
@@ -70,7 +71,7 @@ Celular / navegador
     └── js/
         ├── main.js           roteador por hash (#buscar, #previsao, #viagens)
         ├── rotas/ navbar/    mapa de rotas e menu inferior
-        ├── paginas/          uma tela por arquivo
+        ├── paginas/          uma tela por arquivo (detalheDia.js = visão hora a hora)
         └── servicos/api.js   único lugar que chama o back-end
 ```
 
